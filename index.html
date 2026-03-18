@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic meta tags for responsiveness and encoding -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Water Management - Clean & Modern</title>
+    
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f0f8f5 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Left Vertical Navigation Bar */
+        .nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 80px;
+            height: 100vh;
+            background: linear-gradient(180deg, #2196f3 0%, #1976d2 100%);
+            box-shadow: 2px 0 20px rgba(33, 150, 243, 0.3);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 0;
+            transition: width 0.3s ease;
+        }
+
+        /* Navigation expands on hover */
+        .nav:hover {
+            width: 250px;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item i {
+            font-size: 1.5rem;
+            width: 40px;
+            text-align: center;
+            margin-right: 15px;
+        }
+
+        .nav-item span {
+            opacity: 0;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Show text when nav is expanded */
+        .nav:hover .nav-item span {
+            opacity: 1;
+        }
+
+        /* Active navigation item */
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: inset 4px 0 0 white;
+        }
+
+        /* Main content area */
+        .main-content {
+            margin-left: 80px;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* Hero Section - Homepage */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.1), rgba(76, 175, 80, 0.1));
+            border-radius: 20px;
+            margin-bottom: 4rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2196f3, #4caf50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Big Content Boxes */
+        .content-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Individual large boxes */
+        .content-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Box hover animation */
+        .content-box:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(33, 150, 243, 0.2);
+            border-color: #2196f3;
+        }
+
+        /* Box top gradient bar */
+        .content-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #2196f3, #4caf50);
+        }
+
+        /* Box icon */
+        .box-icon {
+            font-size: 4rem;
+            color: #2196f3;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 5px 10px rgba(33, 150, 243, 0.3));
+        }
+
+        .content-box.green .box-icon {
+            color: #4caf50;
+        }
+
+        /* Box title and description */
+        .content-box h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .content-box p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav {
+                width: 70px;
+            }
+            
+            .nav:hover {
+                width: 200px;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+                padding: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content-box {
+                padding: 2rem;
+            }
+            
+            .content-grid {
+                gap: 2rem;
+            }
+        }
+
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- LEFT SIDE VERTICAL NAVIGATION BAR -->
+    <nav class="nav" id="nav">
+        <!-- Home link -->
+        <a href="#home" class="nav-item active" data-target="home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        
+        <!-- Rainwater link -->
+        <a href="rainwater.html" class="nav-item" data-target="rainwater">
+            <i class="fas fa-cloud-rain"></i>
+            <span>Rainwater</span>
+        </a>
+        
+        <!-- Water Reuse link -->
+        <a href="reuse.html" class="nav-item" data-target="reuse">
+            <i class="fas fa-recycle"></i>
+            <span>Water Reuse</span>
+        </a>
+        
+        <!-- Sustainability link -->
+        <a href="sustainability.html" class="nav-item" data-target="sustainability">
+            <i class="fas fa-leaf"></i>
+            <span>Sustainability</span>
+        </a>
+        
+        <!-- Wastewater link -->
+        <a href="wastewater.html" class="nav-item" data-target="wastewater">
+            <i class="fas fa-industry"></i>
+            <span>Wastewater</span>
+        </a>
+        
+        <!-- Irrigation link -->
+        <a href="irrigation.html" class="nav-item" data-target="irrigation">
+            <i class="fas fa-sprinkler"></i>
+            <span>Irrigation</span>
+        </a>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+        <!-- HOMEPAGE / HERO SECTION -->
+        <section id="home" class="hero">
+            <h1>Smart Water Management for the Future</h1>
+            <p>Revolutionizing water conservation through innovative technology, sustainable practices, and intelligent systems to ensure efficient water usage for generations to come.</p>
+        </section>
+
+        <!-- 5 BIG SEPARATE BOXES -->
+        <div class="content-grid">
+            <!-- BOX 1: Rainwater -->
+            <a href="rainwater.html" style="text-decoration: none; color: inherit;">
+    <div id="rainwater" class="content-box">
+        <div class="box-icon">
+            <i class="fas fa-cloud-rain"></i>
+        </div>
+        <h2>Rainwater Harvesting</h2>
+        <p>Capture and store rainwater from rooftops...</p>
+    </div>
+</a>
+            <!-- BOX 2: Water Reuse -->
+             <a href="reuse.html" style="text-decoration:none; color:inherit;">
+    <div id="reuse" class="content-box">
+        <div class="box-icon">
+            <i class="fas fa-recycle"></i>
+        </div>
+        <h2>Water Reuse</h2>
+        <p>Recycle greywater from showers...</p>
+    </div>
+</a>
+
+            <!-- BOX 3: Sustainability -->
+            <a href="sustainability.html" style="text-decoration:none; color:inherit;">
+    <div id="sustainability" class="content-box">
+        <h2>Water Sustainability</h2>
+        <p>...</p>
+    </div>
+</a>
+        
+    
+
+            <!-- BOX 4: Wastewater -->
+            <a href="wastewater.html" style="text-decoration:none; color:inherit;">
+    <div class="content-box">
+        <h2>Wastewater Management</h2>
+        <p>Collection, treatment, and reuse of used water</p>
+    </div>
+</a>
+
+            <!-- BOX 5: Irrigation -->
+            <a href="irrigation.html" style="text-decoration:none; color:inherit;">
+    <div class="content-box green">
+        <h2>Smart Irrigation</h2>
+        <p>Precision drip irrigation, soil moisture sensors, and automated water control</p>
+    </div>
+</a>
+
+    <!-- JAVASCRIPT FOR INTERACTIONS -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all nav items
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Scroll to target section
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Add scroll-based animations for boxes
+        function animateOnScroll() {
+            const boxes = document.querySelectorAll('.content-box');
+            boxes.forEach(box => {
+                const rect = box.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    box.style.opacity = '1';
+                    box.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Initial animation setup
+        document.querySelectorAll('.content-box').forEach((box, index) => {
+            box.style.opacity = '0';
+            box.style.transform = 'translateY(50px)';
+            box.style.transition = `all 0.6s ease ${index * 0.1}s`;
+        });
+
+        // Listen for scroll events
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Trigger initial animations
+        setTimeout(animateOnScroll, 500);
+
+        // Navbar hover effect persistence
+        const nav = document.getElementById('nav');
+        nav.addEventListener('mouseenter', function() {
+            this.style.width = '250px';
+        });
+        
+        nav.addEventListener('mouseleave', function() {
+            this.style.width = '80px';
+        });
+    </script>
+</body>
+</html>

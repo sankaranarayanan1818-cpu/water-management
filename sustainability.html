@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Water Sustainability</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(#e0f7ff, #ffffff);
+    color: #222;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+h1 {
+    text-align: center;
+    padding: 20px;
+    color: #0077b6;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* RAIN ANIMATION */
+.rain {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.drop {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: #00b4d8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(100vh); }
+}
+
+/* WAVE */
+.wave {
+    height: 100px;
+    background: url('https://i.imgur.com/ZAts69f.png');
+    background-size: cover;
+    animation: waveMove 10s linear infinite;
+}
+
+@keyframes waveMove {
+    from { background-position-x: 0; }
+    to { background-position-x: 1000px; }
+}
+
+/* FLOW LINE */
+.flow {
+    height: 5px;
+    background: linear-gradient(to right, blue, cyan);
+    animation: flow 3s linear infinite;
+}
+
+@keyframes flow {
+    from { background-position: 0; }
+    to { background-position: 1000px; }
+}
+
+/* DIAGRAM BOX */
+.diagram {
+    background: #ffffff;
+    border-left: 5px solid #0077b6;
+    padding: 15px;
+    margin: 20px 0;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* FADE ANIMATION */
+.fade {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    color: #023e8a;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Water Sustainability</h1>
+
+<!-- 🌧️ RAIN -->
+<div class="rain" id="rain"></div>
+
+<!-- 🌊 WAVE -->
+<div class="wave"></div>
+
+<div class="container">
+
+<div class="fade">
+<h2>What is Water Sustainability?</h2>
+<p>
+Water sustainability refers to the careful and responsible use of water resources so that they remain available for present and future generations. It is about managing water in a way that balances human needs, environmental protection, and economic growth. As the world population continues to grow, the demand for water increases, making sustainability essential for survival.
+</p>
+</div>
+
+<div class="flow"></div>
+
+<div class="fade">
+<h2>Water Cycle Diagram</h2>
+<div class="diagram">
+☀️ Sun → 🌊 Evaporation → ☁️ Condensation → 🌧️ Rain → 🌱 Groundwater → 🌊 Rivers → Repeat
+</div>
+
+<p>
+The water cycle is a natural process that continuously recycles water on Earth. Protecting this cycle is important because any disruption can affect water availability. Pollution and deforestation can damage this cycle and reduce water quality.
+</p>
+</div>
+
+<div class="fade">
+<h2>Importance of Water Sustainability</h2>
+<p>
+Water is essential for drinking, agriculture, industries, and ecosystems. However, only a small percentage of Earth’s water is freshwater that can be used by humans. Sustainable water management helps prevent shortages and ensures that future generations have access to clean water.
+</p>
+
+<p>
+Without sustainability, overuse and pollution can lead to severe water crises. Many regions already face water scarcity due to climate change and poor management. Sustainable practices help reduce these risks.
+</p>
+</div>
+
+<div class="fade">
+<h2>Sustainability System Diagram</h2>
+<div class="diagram">
+Rainwater → Storage → Filtration → Usage → Wastewater → Treatment → Reuse → Conservation
+</div>
+
+<p>
+This system shows how water can be reused instead of wasted. Recycling and proper treatment play an important role in sustainability.
+</p>
+</div>
+
+<div class="fade">
+<h2>Methods of Water Sustainability</h2>
+<p>
+There are several methods to achieve water sustainability. Rainwater harvesting allows the collection and storage of rainwater for future use. Water recycling systems treat wastewater so that it can be reused. Efficient irrigation methods such as drip irrigation help reduce water wastage in agriculture.
+</p>
+
+<p>
+Fixing leaks, using water-efficient appliances, and reducing unnecessary usage also contribute to water conservation.
+</p>
+</div>
+
+<div class="fade">
+<h2>Challenges</h2>
+<p>
+Water sustainability faces many challenges such as climate change, pollution, and population growth. Climate change affects rainfall patterns, causing droughts and floods. Pollution from industries and waste reduces water quality, making it unsafe for use.
+</p>
+</div>
+
+<div class="fade">
+<h2>Future of Water Sustainability</h2>
+<p>
+The future depends on technology and awareness. Smart water systems, artificial intelligence, and monitoring tools can help manage water efficiently. However, individuals must also play their part by using water responsibly.
+</p>
+</div>
+
+<div class="fade">
+<h2>Tips for Saving Water</h2>
+<ul>
+<li>Turn off taps when not in use</li>
+<li>Fix leaks immediately</li>
+<li>Use water-saving devices</li>
+<li>Reuse water where possible</li>
+<li>Harvest rainwater</li>
+<li>Spread awareness</li>
+</ul>
+</div>
+
+<div class="fade">
+<h2>Conclusion</h2>
+<p>
+Water sustainability is essential for maintaining life and protecting the environment. By conserving water and adopting sustainable practices, we can ensure a safe and secure future for generations to come.
+</p>
+</div>
+
+</div>
+
+<script>
+// 🌧️ RAIN EFFECT
+const rain = document.getElementById('rain');
+for(let i=0;i<150;i++){
+    let drop = document.createElement('div');
+    drop.classList.add('drop');
+    drop.style.left = Math.random()*100 + 'vw';
+    drop.style.animationDuration = (Math.random()*1+0.5)+'s';
+    rain.appendChild(drop);
+}
+</script>
+
+</body>
+</html>

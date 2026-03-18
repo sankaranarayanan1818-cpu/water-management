@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wastewater Management</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(#e0f7ff, #ffffff);
+    color: #222;
+    overflow-x: hidden;
+}
+
+h1 {
+    text-align: center;
+    padding: 20px;
+    color: #0077b6;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* FLOW WATER ANIMATION */
+.flow {
+    height: 6px;
+    background: linear-gradient(to right, blue, cyan);
+    animation: flow 3s linear infinite;
+}
+
+@keyframes flow {
+    from {background-position: 0;}
+    to {background-position: 1000px;}
+}
+
+/* BUBBLE ANIMATION */
+.bubble {
+    position: fixed;
+    bottom: -50px;
+    width: 10px;
+    height: 10px;
+    background: rgba(0,150,255,0.5);
+    border-radius: 50%;
+    animation: rise 10s infinite;
+}
+
+@keyframes rise {
+    from {transform: translateY(0);}
+    to {transform: translateY(-100vh);}
+}
+
+/* DIAGRAM */
+.diagram {
+    background: white;
+    border-left: 5px solid #0077b6;
+    padding: 15px;
+    margin: 20px 0;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* FADE */
+.fade {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    color: #023e8a;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Wastewater Management</h1>
+
+<div class="flow"></div>
+
+<div class="container">
+
+<div class="fade">
+<h2>What is Wastewater Management?</h2>
+<p>
+Wastewater management is the process of collecting, treating, and reusing water that has been used in homes, industries, and agriculture. This water contains impurities such as chemicals, waste materials, and harmful microorganisms. Proper treatment is necessary before releasing it back into the environment or reusing it.
+</p>
+
+<p>
+The main goal of wastewater management is to protect human health and the environment by removing contaminants and ensuring safe disposal or reuse of water.
+</p>
+</div>
+
+<div class="fade">
+<h2>Wastewater Treatment Process</h2>
+<div class="diagram">
+Collection → Screening → Sedimentation → Filtration → Disinfection → Safe Disposal / Reuse
+</div>
+
+<p>
+Wastewater goes through several stages of treatment. First, large particles are removed through screening. Then, sediments settle down in tanks. After that, filtration and chemical treatment remove harmful substances. Finally, disinfected water is released or reused.
+</p>
+</div>
+
+<div class="fade">
+<h2>Types of Wastewater</h2>
+<p>
+There are three main types of wastewater. Domestic wastewater comes from homes and includes water from kitchens, bathrooms, and laundry. Industrial wastewater is produced by factories and may contain harmful chemicals. Agricultural wastewater includes runoff from farms containing fertilizers and pesticides.
+</p>
+</div>
+
+<div class="fade">
+<h2>Importance of Wastewater Management</h2>
+<p>
+Proper wastewater management prevents pollution of rivers, lakes, and groundwater. It protects aquatic life and ensures clean water for human use. Without proper treatment, wastewater can spread diseases and harm ecosystems.
+</p>
+</div>
+
+<div class="fade">
+<h2>Reuse System Diagram</h2>
+<div class="diagram">
+Used Water → Treatment → Storage → Irrigation / Industrial Use → Conservation
+</div>
+
+<p>
+Treated wastewater can be reused for irrigation, cleaning, and industrial purposes. This reduces the demand for fresh water and supports sustainability.
+</p>
+</div>
+
+<div class="fade">
+<h2>Technologies Used</h2>
+<p>
+Modern wastewater management uses advanced technologies such as membrane filtration, biological treatment, and chemical processing. Smart monitoring systems help track water quality and detect issues in real time.
+</p>
+</div>
+
+<div class="fade">
+<h2>Challenges</h2>
+<p>
+Challenges include high treatment costs, lack of infrastructure, and increasing pollution levels. Developing countries often struggle to manage wastewater effectively due to limited resources.
+</p>
+</div>
+
+<div class="fade">
+<h2>Advantages</h2>
+<ul>
+<li>Reduces water pollution</li>
+<li>Protects public health</li>
+<li>Supports water reuse</li>
+<li>Improves environmental sustainability</li>
+</ul>
+</div>
+
+<div class="fade">
+<h2>Disadvantages</h2>
+<ul>
+<li>High initial cost</li>
+<li>Requires maintenance</li>
+<li>Energy consumption</li>
+</ul>
+</div>
+
+<div class="fade">
+<h2>Future of Wastewater Management</h2>
+<p>
+The future includes smart treatment plants, AI-based monitoring, and energy-efficient technologies. Wastewater will become a valuable resource rather than waste.
+</p>
+</div>
+
+<div class="fade">
+<h2>Conclusion</h2>
+<p>
+Wastewater management is essential for protecting the environment and ensuring sustainable water use. By treating and reusing water, we can reduce pollution and conserve resources for future generations.
+</p>
+</div>
+
+</div>
+
+<script>
+// BUBBLES
+for(let i=0;i<80;i++){
+    let b = document.createElement('div');
+    b.classList.add('bubble');
+    b.style.left = Math.random()*100 + 'vw';
+    b.style.animationDuration = (Math.random()*5+5)+'s';
+    document.body.appendChild(b);
+}
+</script>
+
+</body>
+</html>
